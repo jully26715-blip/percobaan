@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tebak Planet & Benda Langit (15 Soal)</title>
+  <style>
+    /* ==========================================================
+       PENGATURAN GAYA & LATAR BELAKANG (UBAH DI SINI)
+       ========================================================== */
+    :root {
+      /* 1. Ganti 'none' dengan url('nama-background.jpg') jika ingin pakai gambar latar sendiri */
+      --bg-image: none;
+
+      /* 2. Warna gradasi latar belakang jika tidak memakai gambar */
+      --bg-gradient: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #0f172a 55%, #050811 100%);
+
+      /* 3. Warna kartu & tombol */
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --accent-color: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: #050811;
+      background-image: var(--bg-image), var(--bg-gradient);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+
+    /* Efek bintang halus di latar belakang */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 140px 80px, #bae6fd, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 240px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 80px 220px, #e0f2fe, rgba(0,0,0,0));
+      background-size: 280px 280px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-card {
+      position: relative;
+      z-index: 1;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 430px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-color);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+      background: linear-gradient(to right, #ffffff, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2, 6, 23, 0.65);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.3s ease;
+    }
+
+    .visual-box {
+      background: rgba(2, 6, 23, 0.75);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .image-frame {
+      width: 150px;
+      height: 150px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12), transparent 70%);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      animation: floatPlanet 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatPlanet {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .clue {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      margin-top: 12px;
+      background: rgba(30, 41, 59, 0.65);
+      padding: 8px 12px;
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .opt-btn {
+      min-height: 48px;
+      padding: 12px 10px;
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      border: 1.5px solid #475569;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .opt-btn.correct {
+      background: #16a34a !important;
+      border-color: #4ade80 !important;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+    }
+
+    .opt-btn.wrong {
+      background: #dc2626 !important;
+      border-color: #f87171 !important;
+      color: #ffffff;
+    }
+
+    #feedback {
+      min-height: 24px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: rgba(2, 6, 23, 0.8);
+      border: 4px solid var(--accent-color);
+      box-shadow: 0 0 24px var(--accent-glow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 18px auto;
+    }
+
+    .score-circle span {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent-color);
+    }
+
+    .score-circle small {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    #detailResult {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 350px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+      .image-frame {
+        width: 125px;
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-card">
+    <!-- LAYAR AWAL -->
+    <div id="startScreen">
+      <div class="badge">15 SOAL TATA SURYA</div>
+      <h1>Tebak Planet & Benda Langit</h1>
+      <p class="subtitle">Amati gambar dan petunjuk singkatnya, lalu pilih nama benda langit yang paling tepat!</p>
+      <button class="btn-primary" id="startBtn">Mulai Bermain</button>
+    </div>
+
+    <!-- LAYAR PERMAINAN -->
+    <div id="gameScreen" class="hidden">
+      <div class="hud">
+        <span>Soal <strong id="qNumber">1</strong> dari <strong id="qTotal">15</strong></span>
+        <span>Skor: <strong id="scoreDisplay">0</strong></span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="visual-box">
+        <div class="image-frame" id="planetVisual"></div>
+        <div class="clue" id="clueText"></div>
+      </div>
+
+      <div class="options" id="optionsBox"></div>
+      <div id="feedback"></div>
+    </div>
+
+    <!-- LAYAR SELESAI -->
+    <div id="endScreen" class="hidden">
+      <div class="badge">HASIL AKHIR</div>
+      <h1>Permainan Selesai!</h1>
+      <div class="score-circle">
+        <span id="finalScore">0</span>
+        <small>POIN</small>
+      </div>
+      <p id="detailResult"></p>
+      <button class="btn-primary" id="restartBtn">Main Lagi</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       DAFTAR 15 SOAL & GAMBAR (GANTI PATH GAMBAR KAMU DI SINI)
+       Contoh mengganti: gambar: "mars.png" atau gambar: "img/bumi.jpg"
+       ========================================================== */
+    const SOAL_LIST = [
+      {
+        jawaban: "Merkurius",
+        pilihan: ["Merkurius", "Venus", "Mars", "Bulan"],
+        clue: "Planet terkecil dan paling dekat dengan Matahari dengan permukaan penuh kawah.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='35' fill='%2394a3b8'/><circle cx='46' cy='46' r='7' fill='%2364748b'/><circle cx='70' cy='52' r='5' fill='%2364748b'/><circle cx='58' cy='74' r='8' fill='%2364748b'/></svg>"
+      },
+      {
+        jawaban: "Venus",
+        pilihan: ["Venus", "Merkurius", "Jupiter", "Uranus"],
+        clue: "Planet terpanas di tata surya yang diselimuti awan tebal kuning keemasan.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='38' fill='%23eab308'/><path d='M25 50 Q60 40 95 52' stroke='%23fef08a' stroke-width='5' fill='none' opacity='0.8'/><path d='M28 68 Q60 60 92 70' stroke='%23ca8a04' stroke-width='4' fill='none' opacity='0.7'/></svg>"
+      },
+      {
+        jawaban: "Bumi",
+        pilihan: ["Bumi", "Neptunus", "Uranus", "Venus"],
+        clue: "Satu-satunya planet yang diketahui memiliki air cair melimpah dan kehidupan.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='38' fill='%232563eb'/><path d='M42 35 Q55 30 62 45 T52 68 Q38 62 42 35 Z' fill='%2322c55e'/><path d='M70 50 Q85 52 82 72 Q70 80 66 64 Z' fill='%2322c55e'/><ellipse cx='52' cy='30' rx='12' ry='3' fill='%23ffffff' opacity='0.7'/></svg>"
+      },
+      {
+        jawaban: "Mars",
+        pilihan: ["Merkurius", "Venus", "Mars", "Bumi"],
+        clue: "Dijuluki 'Planet Merah' karena permukaan tanahnya kaya akan besi oksida.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='38' fill='%23dc2626'/><circle cx='48' cy='48' r='8' fill='%23991b1b' opacity='0.7'/><circle cx='72' cy='68' r='11' fill='%23991b1b' opacity='0.6'/><ellipse cx='60' cy='24' rx='14' ry='4' fill='%23f8fafc' opacity='0.85'/></svg>"
+      },
+      {
+        jawaban: "Jupiter",
+        pilihan: ["Saturnus", "Jupiter", "Mars", "Uranus"],
+        clue: "Planet terbesar di tata surya dengan corak garis awan dan Bintik Merah Raksasa.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='42' fill='%23d97706'/><rect x='20' y='42' width='80' height='8' rx='4' fill='%23fef3c7' opacity='0.8'/><rect x='19' y='58' width='82' height='10' rx='4' fill='%2392400e' opacity='0.85'/><rect x='24' y='74' width='72' height='7' rx='3' fill='%23fde68a' opacity='0.75'/><ellipse cx='72' cy='66' rx='10' ry='6' fill='%23dc2626'/></svg>"
+      },
+      {
+        jawaban: "Saturnus",
+        pilihan: ["Jupiter", "Saturnus", "Uranus", "Neptunus"],
+        clue: "Planet raksasa gas yang terkenal memiliki cincin es dan batuan yang sangat lebar.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'><ellipse cx='75' cy='60' rx='68' ry='18' fill='none' stroke='%23eab308' stroke-width='6' transform='rotate(-18 75 60)'/><circle cx='75' cy='60' r='28' fill='%23fde047'/><path d='M 10 42 A 68 18 -18 0 0 140 78' fill='none' stroke='%23ca8a04' stroke-width='5'/></svg>"
+      },
+      {
+        jawaban: "Uranus",
+        pilihan: ["Uranus", "Neptunus", "Bumi", "Saturnus"],
+        clue: "Planet berwarna biru kehijauan yang tampak 'berguling' menyamping pada porosnya.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 120'><ellipse cx='65' cy='60' rx='14' ry='48' fill='none' stroke='%23a5f3fc' stroke-width='3' opacity='0.75'/><circle cx='65' cy='60' r='34' fill='%2322d3ee'/></svg>"
+      },
+      {
+        jawaban: "Neptunus",
+        pilihan: ["Uranus", "Bumi", "Neptunus", "Merkurius"],
+        clue: "Planet terjauh dari Matahari yang berwarna biru pekat dengan angin kencang.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='37' fill='%231d4ed8'/><path d='M30 52 Q60 45 90 54' stroke='%2360a5fa' stroke-width='4' fill='none'/><path d='M34 68 Q60 62 86 70' stroke='%2393c5fd' stroke-width='3' fill='none'/></svg>"
+      },
+      {
+        jawaban: "Matahari",
+        pilihan: ["Bintang Sirius", "Matahari", "Venus", "Merkurius"],
+        clue: "Bintang pusat tata surya kita yang memancarkan cahaya dan panas sendiri.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 120'><circle cx='65' cy='60' r='46' fill='%23f97316' opacity='0.35'/><circle cx='65' cy='60' r='36' fill='%23f59e0b'/><circle cx='65' cy='60' r='28' fill='%23fde047'/></svg>"
+      },
+      {
+        jawaban: "Bulan",
+        pilihan: ["Merkurius", "Bulan", "Pluto", "Asteroid"],
+        clue: "Satelit alami milik Bumi yang permukaannya dipenuhi kawah tumbukan.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='60' cy='60' r='36' fill='%23cbd5e1'/><circle cx='48' cy='48' r='7' fill='%2394a3b8'/><circle cx='70' cy='44' r='5' fill='%2394a3b8'/><circle cx='66' cy='70' r='9' fill='%2394a3b8'/><circle cx='45' cy='72' r='4' fill='%2394a3b8'/></svg>"
+      },
+      {
+        jawaban: "Komet",
+        pilihan: ["Asteroid", "Meteor", "Komet", "Satelit"],
+        clue: "Benda langit dari es dan debu yang memiliki ekor bercahaya saat mendekati Matahari.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 120'><polygon points='35,85 135,20 115,55' fill='%2338bdf8' opacity='0.45'/><polygon points='35,85 125,35 105,65' fill='%23bae6fd' opacity='0.7'/><circle cx='35' cy='85' r='12' fill='%23e0f2fe'/></svg>"
+      },
+      {
+        jawaban: "Asteroid",
+        pilihan: ["Asteroid", "Komet", "Bulan", "Galaksi"],
+        clue: "Benda langit berbatu berukuran kecil hingga sedang yang banyak orbitnya berada di sabuk antara Mars dan Jupiter.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><polygon points='32,38 68,24 92,48 82,82 44,90 24,66' fill='%2378716c'/><circle cx='50' cy='52' r='6' fill='%2357534e'/><circle cx='70' cy='66' r='8' fill='%2357534e'/></svg>"
+      },
+      {
+        jawaban: "Galaksi",
+        pilihan: ["Galaksi", "Meteoroid", "Kawah", "Satelit"],
+        clue: "Kumpulan raksasa berisi miliaran bintang, gas, dan debu yang terikat gravitasi, seperti Bima Sakti.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 120'><ellipse cx='70' cy='60' rx='54' ry='20' fill='none' stroke='%23c084fc' stroke-width='8' opacity='0.55' transform='rotate(-22 70 60)'/><ellipse cx='70' cy='60' rx='36' ry='12' fill='none' stroke='%23f0abfc' stroke-width='5' opacity='0.8' transform='rotate(-22 70 60)'/><circle cx='70' cy='60' r='10' fill='%23fef08a'/></svg>"
+      },
+      {
+        jawaban: "Lubang Hitam",
+        pilihan: ["Lubang Hitam", "Bulan", "Komet", "Saturnus"],
+        clue: "Wilayah di ruang angkasa dengan gravitasi sangat kuat sehingga cahaya pun tidak dapat lolos.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 120'><ellipse cx='70' cy='60' rx='56' ry='16' fill='none' stroke='%23f97316' stroke-width='6' opacity='0.75' transform='rotate(-15 70 60)'/><circle cx='70' cy='60' r='26' fill='%23020617' stroke='%23facc15' stroke-width='2'/></svg>"
+      },
+      {
+        jawaban: "Aurora",
+        pilihan: ["Aurora", "Gerhana", "Komet", "Nebula"],
+        clue: "Cahaya warna-warni di langit malam dekat kutub akibat interaksi partikel Matahari dengan atmosfer Bumi.",
+        gambar: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 120'><path d='M15 80 Q45 25 75 65 T128 35' stroke='%234ade80' stroke-width='8' fill='none' stroke-linecap='round' opacity='0.85'/><path d='M20 90 Q50 40 80 75 T125 50' stroke='%2338bdf8' stroke-width='5' fill='none' stroke-linecap='round' opacity='0.7'/></svg>"
+      }
+    ];
+
+    let soalAcak = [];
+    let currentIndex = 0;
+    let benarCount = 0;
+    let canAnswer = true;
+
+    const startScreen = document.getElementById("startScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const endScreen = document.getElementById("endScreen");
+
+    function acakArray(arr) {
+      const salinan = [...arr];
+      for (let i = salinan.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [salinan[i], salinan[j]] = [salinan[j], salinan[i]];
+      }
+      return salinan;
+    }
+
+    function mulaiPermainan() {
+      soalAcak = acakArray(SOAL_LIST);
+      currentIndex = 0;
+      benarCount = 0;
+
+      document.getElementById("qTotal").textContent = soalAcak.length;
+      startScreen.classList.add("hidden");
+      endScreen.classList.add("hidden");
+      gameScreen.classList.remove("hidden");
+
+      tampilkanSoal();
+    }
+
+    function tampilkanSoal() {
+      canAnswer = true;
+      const soal = soalAcak[currentIndex];
+      const total = soalAcak.length;
+
+      document.getElementById("qNumber").textContent = currentIndex + 1;
+      document.getElementById("scoreDisplay").textContent = Math.round((benarCount / total) * 100);
+      document.getElementById("progressBar").style.width = `${(currentIndex / total) * 100}%`;
+
+      document.getElementById("planetVisual").innerHTML = `<img src="${soal.gambar}" alt="Gambar Benda Langit" />`;
+      document.getElementById("clueText").textContent = soal.clue;
+      document.getElementById("feedback").textContent = "";
+
+      const optionsBox = document.getElementById("optionsBox");
+      optionsBox.innerHTML = "";
+
+      acakArray(soal.pilihan).forEach((opsi) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opsi;
+        btn.onclick = () => cekJawaban(btn, opsi, soal.jawaban);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function cekJawaban(btnDipilih, jawabanUser, jawabanBenar) {
+      if (!canAnswer) return;
+      canAnswer = false;
+
+      const semuaTombol = document.querySelectorAll(".opt-btn");
+      semuaTombol.forEach((b) => (b.disabled = true));
+
+      const feedback = document.getElementById("feedback");
+
+      if (jawabanUser === jawabanBenar) {
+        benarCount++;
+        btnDipilih.classList.add("correct");
+        feedback.style.color = "#4ade80";
+        feedback.textContent = "Benar! Hebat sekali!";
+      } else {
+        btnDipilih.classList.add("wrong");
+        feedback.style.color = "#f87171";
+        feedback.textContent = `Kurang tepat! Jawabannya: ${jawabanBenar}`;
+        semuaTombol.forEach((b) => {
+          if (b.textContent === jawabanBenar) b.classList.add("correct");
+        });
+      }
+
+      setTimeout(() => {
+        currentIndex++;
+        if (currentIndex < soalAcak.length) {
+          tampilkanSoal();
+        } else {
+          selesaiGame();
+        }
+      }, 1200);
+    }
+
+    function selesaiGame() {
+      document.getElementById("progressBar").style.width = "100%";
+      gameScreen.classList.add("hidden");
+      endScreen.classList.remove("hidden");
+
+      const total = soalAcak.length;
+      const skorAkhir = Math.round((benarCount / total) * 100);
+
+      document.getElementById("finalScore").textContent = skorAkhir;
+      document.getElementById("detailResult").textContent = `Kamu menjawab benar ${benarCount} dari ${total} soal.`;
+    }
+
+    document.getElementById("startBtn").addEventListener("click", mulaiPermainan);
+    document.getElementById("restartBtn").addEventListener("click", mulaiPermainan);
+  </script>
+</body>
+</html>
