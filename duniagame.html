@@ -4,15 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu Game - Tata Surya</title>
-    <link rel="stylesheet" href="game.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #ffffff;
+            background: linear-gradient(180deg, #060918 0%, #0d1530 100%);
+            overflow-x: hidden;
+        }
+
+        .banner-box {
+            width: 100%;
+            text-align: center;
+        }
+
+        .banner-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .game-grid {
+            max-width: 720px;
+            margin: 28px auto 48px;
+            padding: 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .app-item {
+            width: 105px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .app-icon-box {
+            width: 86px;
+            height: 86px;
+            padding: 3px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .app-icon-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 19px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .app-name {
+            font-size: 0.85rem;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+    </style>
 </head>
 <body>
-    <div class="stars"></div>
-    <div class="stars2"></div>
-    <div class="nebula-glow"></div>
-    <div class="planet-ornamen"></div>
-
-    <!-- Banner Tata Surya -->
     <div class="banner-box">
         <img
             src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijUVyNOb0TnYM04IXeD6q2Xkagxs1cTxxskkHGuKJ0DPTjzYvSDvlp5cWwU4WSROPZHLpLVtKFJKhl9Wn6Znrb4VGa9-lBYVa7MxIMvl_4dD0zLfQtNdm5QghEA0pwQ_ZVf3_cyXjIJo8b3bMzFVPEFkGAgYVTqE_ybSP26lPiOCxDnzaAbCaUk0xWLcmu/s2816/Gemini_Generated_Image_gid76jgid76jgid7.jpg"
@@ -20,23 +83,22 @@
         >
     </div>
 
-    <!-- Tombol Ikon Aplikasi + Nama Permainan -->
     <div class="game-grid">
-        <a href="game1.html" class="app-item icon-cyan">
+        <a href="game1.html" class="app-item">
             <div class="app-icon-box">
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_kfRxBOtBPcGjjg_j6mSTR2nC5BKARrmSsCyLGpb5NNl3Pg8IBY25x0Tz-5BYNo_H8C3ZTgWVW5qxPMiqM-Bw2i41G84DkCzv-sUHDEH0juHDX24IMc7-7qz04tQqw4QodThgDqt7EuMJvUv2uFPlSfCDKMOmVd4tKUEwRZspte9j_Xvw4ZI2r5qo2LL2/s1859/3.jpg" alt="Cari Kata">
             </div>
             <span class="app-name">Cari Kata</span>
         </a>
 
-        <a href="game2.html" class="app-item icon-purple">
+        <a href="game2.html" class="app-item">
             <div class="app-icon-box">
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_kfRxBOtBPcGjjg_j6mSTR2nC5BKARrmSsCyLGpb5NNl3Pg8IBY25x0Tz-5BYNo_H8C3ZTgWVW5qxPMiqM-Bw2i41G84DkCzv-sUHDEH0juHDX24IMc7-7qz04tQqw4QodThgDqt7EuMJvUv2uFPlSfCDKMOmVd4tKUEwRZspte9j_Xvw4ZI2r5qo2LL2/s1859/3.jpg" alt="Tebak Benda Langit">
             </div>
             <span class="app-name">Tebak Benda Langit</span>
         </a>
 
-        <a href="game3.html" class="app-item icon-gold">
+        <a href="game3.html" class="app-item">
             <div class="app-icon-box">
                 <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_kfRxBOtBPcGjjg_j6mSTR2nC5BKARrmSsCyLGpb5NNl3Pg8IBY25x0Tz-5BYNo_H8C3ZTgWVW5qxPMiqM-Bw2i41G84DkCzv-sUHDEH0juHDX24IMc7-7qz04tQqw4QodThgDqt7EuMJvUv2uFPlSfCDKMOmVd4tKUEwRZspte9j_Xvw4ZI2r5qo2LL2/s1859/3.jpg" alt="Susun Orbit">
             </div>
