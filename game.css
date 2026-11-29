@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: #f8fafc;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(255, 45, 149, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.26), transparent 50%),
+        linear-gradient(160deg, #040612 0%, #090d24 48%, #050714 100%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   LANGIT BINTANG, NEBULA & BINTANG JATUH
+   ========================================= */
+.stars,
+.stars2 {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars {
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1.2px 1.2px at 110px 150px, #67e8f9, transparent),
+        radial-gradient(1.8px 1.8px at 200px 70px, #fde047, transparent),
+        radial-gradient(1px 1px at 280px 190px, #f0abfc, transparent),
+        radial-gradient(1.5px 1.5px at 340px 110px, #ffffff, transparent);
+    background-size: 360px 220px;
+    animation: starPulse 3.5s ease-in-out infinite alternate;
+}
+
+.stars2 {
+    background-image:
+        radial-gradient(2.5px 2.5px at 70px 90px, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(2px 2px at 210px 160px, rgba(56, 189, 248, 0.9), transparent),
+        radial-gradient(2.5px 2.5px at 310px 55px, rgba(250, 204, 21, 0.9), transparent);
+    background-size: 400px 260px;
+    animation: starPulse 5.5s ease-in-out 1.2s infinite alternate;
+}
+
+@keyframes starPulse {
+    0% { opacity: 0.35; transform: scale(0.99); }
+    100% { opacity: 1; transform: scale(1.01); }
+}
+
+.nebula-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(600px circle at 10% 35%, rgba(14, 165, 233, 0.16), transparent 60%),
+        radial-gradient(650px circle at 90% 70%, rgba(217, 70, 239, 0.16), transparent 60%);
+    filter: blur(8px);
+}
+
+/* Efek Bintang Jatuh Menggunakan ::before / ::after pada Planet Ornamen */
+.planet-ornamen {
+    position: fixed;
+    bottom: -75px;
+    right: -75px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 28% 28%, #fde047 0%, #f97316 38%, #7e22ce 75%, #1e1b4b 100%);
+    box-shadow:
+        0 0 50px rgba(249, 115, 22, 0.35),
+        inset -18px -18px 40px rgba(0, 0, 0, 0.65);
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatPlanet 9s ease-in-out infinite;
+}
+
+.planet-ornamen::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -30%;
+    width: 160%;
+    height: 52px;
+    border-radius: 50%;
+    border: 6px solid rgba(253, 224, 71, 0.45);
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.25);
+    transform: translateY(-50%) rotate(-24deg);
+}
+
+@keyframes floatPlanet {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* =========================================
+   BANNER ATAS BERGAYA ARCADE KOSMIK
+   ========================================= */
+.banner-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-height: 310px;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.15);
+}
+
+.banner-img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.2) contrast(1.08);
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(4, 6, 18, 0.92) 0%,
+        rgba(9, 13, 36, 0.68) 48%,
+        rgba(4, 6, 18, 0.18) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 8%;
+}
+
+.badge-astro {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.22), rgba(217, 70, 239, 0.22));
+    border: 1px solid rgba(103, 232, 249, 0.65);
+    color: #a5f3fc;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);
+}
+
+.banner-overlay h1 {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.6rem, 3.8vw, 2.55rem);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8));
+    margin-bottom: 6px;
+}
+
+.banner-overlay p {
+    font-size: clamp(0.92rem, 1.8vw, 1.08rem);
+    color: #e2e8f0;
+    max-width: 540px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* =========================================
+   KONTAINER & KARTU GAME NEON GLASS
+   ========================================= */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 38px 20px 64px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 24px;
+}
+
+.tile-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    padding: 30px 22px 26px;
+    border-radius: 26px;
+    background: linear-gradient(155deg, rgba(17, 24, 54, 0.82), rgba(8, 12, 30, 0.9));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(125, 211, 252, 0.28);
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+    overflow: hidden;
+}
+
+/* Garis cahaya atas kartu */
+.tile-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #e879f9, transparent);
+    opacity: 0.75;
+    transition: opacity 0.3s ease, left 0.3s ease, right 0.3s ease;
+}
+
+.tile-btn:hover {
+    transform: translateY(-9px) scale(1.02);
+    border-color: #38bdf8;
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(56, 189, 248, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.tile-btn:hover::before {
+    left: 5%;
+    right: 5%;
+    opacity: 1;
+}
+
+.tile-planet {
+    border-color: rgba(217, 70, 239, 0.32);
+}
+
+.tile-planet::before {
+    background: linear-gradient(90deg, transparent, #e879f9, #fb7185, transparent);
+}
+
+.tile-planet:hover {
+    border-color: #e879f9;
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(217, 70, 239, 0.38);
+}
+
+.tile-orbit {
+    border-color: rgba(250, 204, 21, 0.32);
+}
+
+.tile-orbit::before {
+    background: linear-gradient(90deg, transparent, #facc15, #fb923c, transparent);
+}
+
+.tile-orbit:hover {
+    border-color: #facc15;
+    box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(250, 204, 21, 0.35);
+}
+
+/* Bingkai Ikon Mengkilap */
+.icon-wrap {
+    padding: 4px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #22d3ee, #818cf8, #e879f9);
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+    margin-bottom: 16px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tile-planet .icon-wrap {
+    background: linear-gradient(135deg, #e879f9, #f43f5e, #fb923c);
+    box-shadow: 0 8px 22px rgba(232, 121, 249, 0.35);
+}
+
+.tile-orbit .icon-wrap {
+    background: linear-gradient(135deg, #facc15, #f97316, #ef4444);
+    box-shadow: 0 8px 22px rgba(250, 204, 21, 0.35);
+}
+
+.tile-btn:hover .icon-wrap {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.tile-icon-img {
+    display: block;
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    object-fit: cover;
+    background: #090d24;
+}
+
+.tile-title {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.tile-desc {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin-bottom: 22px;
+    flex-grow: 1;
+}
+
+/* Tombol CTA Berkilau */
+.play-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #06b6d4, #6366f1);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(14, 165, 233, 0.45);
+    transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tile-planet .play-pill {
+    background: linear-gradient(90deg, #d946ef, #ec4899);
+    box-shadow: 0 6px 18px rgba(217, 70, 239, 0.45);
+}
+
+.tile-orbit .play-pill {
+    background: linear-gradient(90deg, #eab308, #f97316);
+    color: #090d16;
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45);
+}
+
+.tile-btn:hover .play-pill {
+    transform: scale(1.06);
+    filter: brightness(1.12);
+}
+
+/* =========================================
+   RESPONSIF LAYAR HP
+   ========================================= */
+@media (max-width: 600px) {
+    .banner-img {
+        height: 210px;
+    }
+
+    .banner-overlay {
+        padding: 18px 20px;
+        background: linear-gradient(
+            180deg,
+            rgba(4, 6, 18, 0.35) 0%,
+            rgba(4, 6, 18, 0.92) 100%
+        );
+        justify-content: flex-end;
+    }
+
+    .planet-ornamen {
+        width: 170px;
+        height: 170px;
+        bottom: -55px;
+        right: -55px;
+    }
+
+    .container {
+        padding: 26px 16px 48px;
+    }
+
+    .game-grid {
+        gap: 18px;
+    }
+}
