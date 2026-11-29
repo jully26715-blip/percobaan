@@ -4,7 +4,7 @@
 
 @keyframes twinkle {
   0%, 100% {
-    opacity: 0.45;
+    opacity: 0.55;
   }
   50% {
     opacity: 1;
@@ -35,24 +35,25 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  background-color: #030511;
+  background-color: #0d1b3e;
   background-image:
-    radial-gradient(ellipse 75% 55% at 12% 12%, rgba(139, 92, 246, 0.34), transparent 60%),
-    radial-gradient(ellipse 65% 50% at 88% 22%, rgba(6, 182, 212, 0.28), transparent 60%),
-    radial-gradient(ellipse 70% 60% at 50% 92%, rgba(217, 70, 239, 0.2), transparent 65%),
+    radial-gradient(ellipse 80% 60% at 14% 14%, rgba(168, 85, 247, 0.42), transparent 62%),
+    radial-gradient(ellipse 75% 55% at 86% 20%, rgba(34, 211, 238, 0.36), transparent 62%),
+    radial-gradient(ellipse 75% 65% at 50% 90%, rgba(59, 130, 246, 0.32), transparent 65%),
     radial-gradient(1.5px 1.5px at 8% 15%, #ffffff, transparent),
-    radial-gradient(2px 2px at 24% 42%, #bae6fd, transparent),
-    radial-gradient(1px 1px at 37% 19%, #e9d5ff, transparent),
+    radial-gradient(2px 2px at 24% 42%, #e0f2fe, transparent),
+    radial-gradient(1.5px 1.5px at 37% 19%, #f3e8ff, transparent),
     radial-gradient(2px 2px at 56% 11%, #ffffff, transparent),
-    radial-gradient(1.5px 1.5px at 74% 34%, #a5f3fc, transparent),
+    radial-gradient(2px 2px at 74% 34%, #cffafe, transparent),
     radial-gradient(2.5px 2.5px at 91% 16%, #ffffff, transparent),
-    radial-gradient(1px 1px at 15% 76%, #ffffff, transparent),
-    radial-gradient(2px 2px at 33% 88%, #c4b5fd, transparent),
+    radial-gradient(1.5px 1.5px at 15% 76%, #ffffff, transparent),
+    radial-gradient(2px 2px at 33% 88%, #ddd6fe, transparent),
     radial-gradient(1.5px 1.5px at 64% 71%, #ffffff, transparent),
-    radial-gradient(2px 2px at 84% 83%, #67e8f9, transparent);
+    radial-gradient(2px 2px at 84% 83%, #a5f3fc, transparent),
+    linear-gradient(155deg, #0f204a 0%, #172554 52%, #2e1065 100%);
   background-attachment: fixed;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  color: #e2e8f0;
+  color: #f1f5f9;
 }
 
 /* Lapisan bintang berkelap-kelip */
@@ -63,34 +64,34 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(1px 1px at 120px 90px, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 290px 210px, rgba(165, 243, 252, 0.85), transparent),
-    radial-gradient(1px 1px at 470px 140px, rgba(233, 213, 255, 0.75), transparent),
-    radial-gradient(2px 2px at 640px 280px, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1px 1px at 820px 110px, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 520px 430px, rgba(125, 211, 252, 0.8), transparent);
+    radial-gradient(1.5px 1.5px at 120px 90px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 290px 210px, rgba(207, 250, 254, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 470px 140px, rgba(243, 232, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 640px 280px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 820px 110px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 520px 430px, rgba(186, 230, 253, 0.9), transparent);
   background-size: 900px 520px;
   animation: twinkle 4.5s ease-in-out infinite;
 }
 
-/* Planet gas raksasa di pojok kanan atas */
+/* Planet biru-ungu terang di pojok kanan atas */
 body::after {
   content: "";
   position: fixed;
-  top: -55px;
-  right: -55px;
+  top: -50px;
+  right: -50px;
   width: 210px;
   height: 210px;
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.45), transparent 28%),
-    linear-gradient(135deg, #38bdf8 0%, #6366f1 48%, #a855f7 82%, #1e1b4b 100%);
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.65), transparent 32%),
+    linear-gradient(135deg, #38bdf8 0%, #818cf8 48%, #c084fc 84%, #312e81 100%);
   box-shadow:
-    inset -24px -22px 45px rgba(3, 5, 17, 0.88),
-    0 0 45px rgba(99, 102, 241, 0.35),
-    0 0 80px rgba(56, 189, 248, 0.18);
+    inset -18px -16px 36px rgba(15, 23, 42, 0.65),
+    0 0 50px rgba(56, 189, 248, 0.45),
+    0 0 85px rgba(168, 85, 247, 0.28);
   animation: floatPlanet 11s ease-in-out infinite;
 }
 
@@ -103,20 +104,20 @@ body::after {
   overflow: hidden;
 }
 
-/* Planet bercincin di kiri bawah */
+/* Planet bercincin cerah di kiri bawah */
 .planet-ringed {
   position: fixed;
-  left: -48px;
+  left: -46px;
   bottom: 42px;
   width: 124px;
   height: 124px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 28%, rgba(254, 240, 138, 0.5), transparent 32%),
-    linear-gradient(145deg, #f59e0b 0%, #ea580c 52%, #7c2d12 100%);
+    radial-gradient(circle at 32% 28%, rgba(254, 249, 195, 0.7), transparent 35%),
+    linear-gradient(145deg, #fbbf24 0%, #f97316 55%, #9a3412 100%);
   box-shadow:
-    inset -16px -14px 28px rgba(15, 23, 42, 0.85),
-    0 0 35px rgba(245, 158, 11, 0.28);
+    inset -12px -10px 24px rgba(30, 41, 59, 0.65),
+    0 0 42px rgba(251, 191, 36, 0.42);
   animation: floatPlanet 14s ease-in-out infinite reverse;
 }
 
@@ -127,11 +128,11 @@ body::after {
   left: 50%;
   width: 210px;
   height: 54px;
-  border: 5px solid rgba(253, 224, 71, 0.42);
-  border-top-color: rgba(125, 211, 252, 0.55);
+  border: 5px solid rgba(254, 240, 138, 0.62);
+  border-top-color: rgba(125, 211, 252, 0.75);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-18deg);
-  box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+  box-shadow: 0 0 22px rgba(253, 224, 71, 0.35);
 }
 
 /* Jalur orbit & bulan kecil yang mengitari */
@@ -141,7 +142,7 @@ body::after {
   top: 18%;
   width: 150px;
   height: 150px;
-  border: 1px dashed rgba(125, 211, 252, 0.22);
+  border: 1px dashed rgba(186, 230, 253, 0.38);
   border-radius: 50%;
   animation: orbitSpin 22s linear infinite;
 }
@@ -154,8 +155,8 @@ body::after {
   height: 14px;
   margin-left: -7px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1 65%, #475569 100%);
-  box-shadow: 0 0 12px rgba(224, 242, 254, 0.85);
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e2e8f0 65%, #64748b 100%);
+  box-shadow: 0 0 14px rgba(224, 242, 254, 0.95);
 }
 
 .container {
@@ -169,19 +170,20 @@ body::after {
 
 .card {
   position: relative;
-  background: linear-gradient(155deg, rgba(13, 20, 44, 0.84), rgba(8, 12, 28, 0.92));
+  background: linear-gradient(155deg, rgba(23, 37, 84, 0.78), rgba(15, 23, 42, 0.84));
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 24px 26px;
   border-radius: 16px;
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(125, 211, 252, 0.36);
   box-shadow:
-    0 18px 45px rgba(1, 3, 12, 0.85),
-    0 0 32px rgba(139, 92, 246, 0.14),
-    inset 0 1px 0 rgba(186, 230, 253, 0.18);
+    0 16px 40px rgba(7, 15, 43, 0.55),
+    0 0 32px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(224, 242, 254, 0.25);
   overflow: hidden;
 }
 
+/* Garis aksen kosmik di bagian atas tiap kartu */
 .card::before {
   content: "";
   position: absolute;
@@ -189,8 +191,8 @@ body::after {
   left: 24px;
   right: 24px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #38bdf8, #a855f7, #ec4899, transparent);
-  opacity: 0.85;
+  background: linear-gradient(90deg, transparent, #38bdf8, #c084fc, #f472b6, transparent);
+  opacity: 0.95;
 }
 
 h1 {
@@ -198,16 +200,16 @@ h1 {
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #d8b4fe 100%);
+  background: linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, #e9d5ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.28));
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
 }
 
 .muted {
   margin: 0;
-  color: #94a3b8;
+  color: #cbd5e1;
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -223,58 +225,59 @@ h1 {
 label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #7dd3fc;
+  color: #bae6fd;
   letter-spacing: 0.3px;
 }
 
 input[type="text"] {
   padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  background: rgba(3, 7, 20, 0.78);
-  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
   font-size: 0.94rem;
   font-family: inherit;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 input[type="text"]::placeholder {
-  color: #64748b;
+  color: #94a3b8;
 }
 
 input[type="text"]:focus {
   outline: none;
-  background: rgba(7, 13, 34, 0.96);
+  background: rgba(23, 37, 84, 0.9);
   border-color: #38bdf8;
   box-shadow:
-    0 0 0 3px rgba(56, 189, 248, 0.22),
-    0 0 18px rgba(56, 189, 248, 0.25);
+    0 0 0 3px rgba(56, 189, 248, 0.26),
+    0 0 18px rgba(56, 189, 248, 0.3);
 }
 
 .question-item {
   position: relative;
-  border: 1px solid rgba(125, 211, 252, 0.16);
-  border-left: 3px solid rgba(168, 85, 247, 0.65);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  border-left: 3px solid #c084fc;
   border-radius: 12px;
   padding: 16px 18px;
   margin-bottom: 14px;
-  background: rgba(4, 8, 22, 0.68);
-  transition: border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+  background: rgba(23, 37, 84, 0.56);
+  transition: border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .question-item:hover {
-  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(30, 58, 138, 0.55);
+  border-color: rgba(125, 211, 252, 0.5);
   border-left-color: #38bdf8;
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6), 0 0 16px rgba(56, 189, 248, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45), 0 0 18px rgba(56, 189, 248, 0.18);
 }
 
 .question-meta {
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #67e8f9;
-  background: rgba(14, 165, 233, 0.14);
-  border: 1px solid rgba(103, 232, 249, 0.25);
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(125, 211, 252, 0.4);
   padding: 3px 9px;
   border-radius: 999px;
   text-transform: uppercase;
@@ -284,7 +287,7 @@ input[type="text"]:focus {
 
 .question-text {
   font-weight: 600;
-  color: #f8fafc;
+  color: #ffffff;
   margin-bottom: 11px;
   line-height: 1.5;
 }
@@ -298,22 +301,22 @@ input[type="text"]:focus {
   border-radius: 9px;
   border: 1px solid transparent;
   font-size: 0.92rem;
-  color: #cbd5e1;
+  color: #e2e8f0;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .option-row:hover {
-  background: rgba(56, 189, 248, 0.1);
-  border-color: rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(125, 211, 252, 0.35);
   color: #ffffff;
 }
 
 .option-row:has(input:checked) {
-  background: linear-gradient(90deg, rgba(37, 99, 235, 0.26), rgba(147, 51, 234, 0.22));
-  border-color: rgba(56, 189, 248, 0.65);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.32), rgba(168, 85, 247, 0.28));
+  border-color: #7dd3fc;
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
 }
 
 input[type="radio"] {
@@ -327,16 +330,16 @@ button {
   margin-top: 6px;
   padding: 13px 24px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0284c7 0%, #6d28d9 55%, #c026d3 100%);
+  background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 55%, #d946ef 100%);
   color: #ffffff;
-  border: 1px solid rgba(165, 243, 252, 0.35);
+  border: 1px solid rgba(224, 242, 254, 0.45);
   font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: 0.4px;
   cursor: pointer;
   box-shadow:
-    0 6px 24px rgba(109, 40, 217, 0.45),
-    0 0 20px rgba(56, 189, 248, 0.25);
+    0 6px 24px rgba(139, 92, 246, 0.45),
+    0 0 22px rgba(56, 189, 248, 0.32);
   transition: transform 0.16s ease, box-shadow 0.22s ease, filter 0.2s ease;
 }
 
@@ -344,8 +347,8 @@ button:hover {
   filter: brightness(1.12);
   transform: translateY(-2px);
   box-shadow:
-    0 10px 28px rgba(192, 38, 211, 0.45),
-    0 0 26px rgba(56, 189, 248, 0.45);
+    0 10px 28px rgba(217, 70, 239, 0.45),
+    0 0 28px rgba(56, 189, 248, 0.5);
 }
 
 button:active {
