@@ -9,47 +9,47 @@
         /* MENU AKUN DI POJOK KANAN ATAS */
         .user-menu {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 14px;
+            right: 16px;
             z-index: 200;
         }
 
         .user-button {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 16px;
-            border: 1px solid rgba(165, 180, 252, 0.45);
-            border-radius: 30px;
+            gap: 8px;
+            padding: 7px 13px;
+            border: 1px solid rgba(165, 180, 252, 0.4);
+            border-radius: 24px;
             background: rgba(23, 28, 54, 0.88);
             backdrop-filter: blur(10px);
             color: #ffffff;
             cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             transition: background 0.2s, border-color 0.2s;
         }
 
         .user-button:hover {
-            background: rgba(79, 70, 229, 0.5);
+            background: rgba(79, 70, 229, 0.55);
             border-color: #818cf8;
         }
 
         .user-icon {
-            font-size: 18px;
+            font-size: 15px;
         }
 
         .dropdown-akun {
             display: none;
             position: absolute;
-            top: 52px;
+            top: 44px;
             right: 0;
-            width: 240px;
+            width: 220px;
             background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
-            padding: 15px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            padding: 12px;
             color: #1e293b;
         }
 
@@ -59,49 +59,49 @@
 
         .profil-info {
             text-align: center;
-            padding: 10px;
+            padding: 8px;
         }
 
         .avatar {
-            width: 55px;
-            height: 55px;
+            width: 48px;
+            height: 48px;
             background: #dbeafe;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
-            margin: 0 auto 10px auto;
+            font-size: 24px;
+            margin: 0 auto 8px auto;
         }
 
         .profil-info h3 {
-            font-size: 16px;
+            font-size: 15px;
             color: #172b4d;
         }
 
         .profil-info p {
             font-size: 12px;
             color: #64748b;
-            margin-top: 5px;
+            margin-top: 3px;
         }
 
         .dropdown-akun hr {
             border: 0;
             border-top: 1px solid #eeeeee;
-            margin: 10px 0;
+            margin: 8px 0;
         }
 
         .dropdown-akun button {
             display: block;
             width: 100%;
-            padding: 11px 12px;
+            padding: 9px 10px;
             background: #ffffff;
             border: none;
             text-align: left;
             cursor: pointer;
             border-radius: 8px;
             color: #334155;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 500;
         }
 
@@ -114,58 +114,76 @@
             font-weight: 600;
         }
 
-        /* GAYA TILE MENU (SEPERTI CONTOH MATERI) */
+        /* MENU UTAMA MODEL IKON APLIKASI (TANPA DESKRIPSI PANJANG) */
         .beranda-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            margin-top: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
         }
 
         .tile-btn {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             text-align: center;
             text-decoration: none;
-            padding: 24px 18px;
-            border-radius: 20px;
-            background: rgba(23, 28, 54, 0.85);
-            border: 1px solid rgba(165, 180, 252, 0.35);
+            padding: 14px 10px;
+            border-radius: 16px;
+            background: rgba(23, 28, 54, 0.82);
+            border: 1px solid rgba(165, 180, 252, 0.28);
             color: #ffffff;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
             transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .tile-btn:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
             border-color: #818cf8;
             background: rgba(49, 46, 129, 0.65);
         }
 
         .tile-icon-img {
-            width: 72px;
-            height: 72px;
-            border-radius: 18px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
             object-fit: cover;
-            margin-bottom: 14px;
-            border: 1px solid rgba(165, 180, 252, 0.45);
+            margin-bottom: 8px;
+            border: 1px solid rgba(165, 180, 252, 0.4);
         }
 
         .tile-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .tile-desc {
-            font-size: 13px;
-            color: #cbd5e1;
-            line-height: 1.45;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #f1f5f9;
         }
 
         .container {
-            padding-top: 40px;
+            padding-top: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .beranda-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .tile-btn {
+                padding: 12px 6px;
+                border-radius: 14px;
+            }
+
+            .tile-icon-img {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+            }
+
+            .tile-title {
+                font-size: 11.5px;
+            }
         }
     </style>
 </head>
@@ -209,11 +227,11 @@
     </div>
 
     <!-- Banner Tata Surya -->
-    <div style="width:100%; text-align:center;">
+    <div style="width:100%; max-height: 220px; overflow: hidden; text-align:center;">
         <img
             src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjiv7Xo8i9_qaTruV8bkNgO8mDOyNtUKJrxzyc-eArFDKmKrs7RoVabefBxD46LzBZ6iXYpwknoAWZpF8qDu0e0OPTPXvWvPY0gJqCsiiE2kN9AZM7hpJASQYPapXGio0TFcytJx7Q9JaoPUsGR90Ic5GKVoViUiC5jfO0pl-6oH4dCpEuksOzw8weghYXB/s1408/Gemini_Generated_Image_5iv8xz5iv8xz5iv8.jpg"
             alt="Gambar Tata Surya"
-            style="display:block; width:100%; height:auto;"
+            style="display:block; width:100%; height:220px; object-fit:cover;"
         >
     </div>
 
@@ -223,48 +241,42 @@
         <!-- Sambutan Astronot -->
         <section class="welcome-box">
             <h2>Halo, Astronot <span id="nama-tampil">Penjelajah</span>!</h2>
-            <p>Selamat datang di stasiun pembelajaran luar angkasa. Pilih salah satu fitur di bawah ini.</p>
+            <p>Pilih menu di bawah untuk mulai menjelajah tata surya.</p>
         </section>
 
-        <!-- Menu Utama Model Tile -->
+        <!-- Menu Utama Sisa Ikon -->
         <section id="daftar-menu">
             <h2 class="section-title">Menu Utama</h2>
 
             <div class="beranda-grid">
                 <a href="materi.html" class="tile-btn tile-materi">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLfo89GRy3snmpZPP9GKwuAdNIivBQGYRMe1sIOhyljskPXF2WvtZvqJuxlpa4VI2zq5pJj13-eEBgPp1THTtQ_Oo2lJyLygCZYN7jx2djPB4PdGc3z5sAQp3BIew_HAvj3WjbspkrPW-LTLVbN6HcdnunZlEm6UD1mvLnvaYXcQk5ot_nX3r6h8sbRe5o/s1846/1.jpg" alt="Ikon Materi Tata Surya" class="tile-icon-img">
-                    <span class="tile-title">Materi Tata Surya</span>
-                    <span class="tile-desc">Matahari, planet, rotasi &amp; benda langit</span>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLfo89GRy3snmpZPP9GKwuAdNIivBQGYRMe1sIOhyljskPXF2WvtZvqJuxlpa4VI2zq5pJj13-eEBgPp1THTtQ_Oo2lJyLygCZYN7jx2djPB4PdGc3z5sAQp3BIew_HAvj3WjbspkrPW-LTLVbN6HcdnunZlEm6UD1mvLnvaYXcQk5ot_nX3r6h8sbRe5o/s1846/1.jpg" alt="Materi Tata Surya" class="tile-icon-img">
+                    <span class="tile-title">Materi</span>
                 </a>
 
                 <a href="video.html" class="tile-btn tile-game">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-w-51Mf7gxvJEl2_-TLyFEyNruLIPDaShv-60b5Bkxcz_sqqW1iMgnvpM9p16nSqVkMlRDGrC9Xp1yF_xnJUN-GW61yQhPqDehpLV9LF-NOiE3Jy-epFAuqYneoZ4IUA2uv8K7qWdPFAqxedzWXM3qS-TJU1iMINteq0jghaO6wpI0hdIypaejIj1nyse/s1862/2.jpg" alt="Ikon Dunia Game" class="tile-icon-img">
-                    <span class="tile-title">Video Edukatif</span>
-                    <span class="tile-desc">Video pembelajaran tentang tata surya</span>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-w-51Mf7gxvJEl2_-TLyFEyNruLIPDaShv-60b5Bkxcz_sqqW1iMgnvpM9p16nSqVkMlRDGrC9Xp1yF_xnJUN-GW61yQhPqDehpLV9LF-NOiE3Jy-epFAuqYneoZ4IUA2uv8K7qWdPFAqxedzWXM3qS-TJU1iMINteq0jghaO6wpI0hdIypaejIj1nyse/s1862/2.jpg" alt="Video Edukatif" class="tile-icon-img">
+                    <span class="tile-title">Video</span>
                 </a>
 
                 <a href="duniagame.html" class="tile-btn tile-simulasi">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_kfRxBOtBPcGjjg_j6mSTR2nC5BKARrmSsCyLGpb5NNl3Pg8IBY25x0Tz-5BYNo_H8C3ZTgWVW5qxPMiqM-Bw2i41G84DkCzv-sUHDEH0juHDX24IMc7-7qz04tQqw4QodThgDqt7EuMJvUv2uFPlSfCDKMOmVd4tKUEwRZspte9j_Xvw4ZI2r5qo2LL2/s1859/3.jpg" alt="Ikon Menu" class="tile-icon-img">
-                     <span class="tile-title">Dunia Game</span>
-                     <span class="tile-desc">Belajar sambil bermain</span>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_kfRxBOtBPcGjjg_j6mSTR2nC5BKARrmSsCyLGpb5NNl3Pg8IBY25x0Tz-5BYNo_H8C3ZTgWVW5qxPMiqM-Bw2i41G84DkCzv-sUHDEH0juHDX24IMc7-7qz04tQqw4QodThgDqt7EuMJvUv2uFPlSfCDKMOmVd4tKUEwRZspte9j_Xvw4ZI2r5qo2LL2/s1859/3.jpg" alt="Dunia Game" class="tile-icon-img">
+                    <span class="tile-title">Game</span>
                 </a>
 
                 <a href="evaluasi.html" class="tile-btn tile-petualangan">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTV0FsdEesazPzfDU1sqylYEa-lIDvJ7ALFVZMkIRJiMoG4D0p7psq9rVjM02fAr9t44L3oX8xHg3WFB5xtZDvO76_sRSzp432nxeL3Qc5MjIj0XRG8TSSiB4auJrXnynNUrIcEEIDKBo0oF5J0zoPtG9Ss7k0Li9ATp4PS4iK3lrJubrgcAVWohhLZfjq/s1852/4.jpg" alt="Ikon 4" class="tile-icon-img">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTV0FsdEesazPzfDU1sqylYEa-lIDvJ7ALFVZMkIRJiMoG4D0p7psq9rVjM02fAr9t44L3oX8xHg3WFB5xtZDvO76_sRSzp432nxeL3Qc5MjIj0XRG8TSSiB4auJrXnynNUrIcEEIDKBo0oF5J0zoPtG9Ss7k0Li9ATp4PS4iK3lrJubrgcAVWohhLZfjq/s1852/4.jpg" alt="Evaluasi" class="tile-icon-img">
                     <span class="tile-title">Evaluasi</span>
-                    <span class="tile-desc">Soal evaluasi &amp; lihat skor akhir</span>
                 </a>
 
                 <a href="kotaksaran.html" class="tile-btn tile-petualangan">
-                   <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdcsepSKQKoBlCarmUC_lj-pfX-Agnop1VX4mcDrgNNK29Ghb7voRFA1KcAJfGPMVxZbctw0xX7xzDn7RxgOiuGBe93HmSGVfiORVpA77SuCP9wr2xApUv0I8CErUq8wwchOMF9y7n5BKrH-gQMm3FTc-Cx8iPEc-ZghWlfuvmIEvhdM_e-YzP5lKp_NQK/s1852/5.jpg" alt="Ikon 5" class="tile-icon-img">
-                   <span class="tile-title">Saran & Masukan</span>
-                   <span class="tile-desc">Kirim saran &amp; masukan Anda</span>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdcsepSKQKoBlCarmUC_lj-pfX-Agnop1VX4mcDrgNNK29Ghb7voRFA1KcAJfGPMVxZbctw0xX7xzDn7RxgOiuGBe93HmSGVfiORVpA77SuCP9wr2xApUv0I8CErUq8wwchOMF9y7n5BKrH-gQMm3FTc-Cx8iPEc-ZghWlfuvmIEvhdM_e-YzP5lKp_NQK/s1852/5.jpg" alt="Saran & Masukan" class="tile-icon-img">
+                    <span class="tile-title">Saran</span>
                 </a>
 
                 <a href="iklan.html" class="tile-btn tile-petualangan">
-                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-w-51Mf7gxvJEl2_-TLyFEyNruLIPDaShv-60b5Bkxcz_sqqW1iMgnvpM9p16nSqVkMlRDGrC9Xp1yF_xnJUN-GW61yQhPqDehpLV9LF-NOiE3Jy-epFAuqYneoZ4IUA2uv8K7qWdPFAqxedzWXM3qS-TJU1iMINteq0jghaO6wpI0hdIypaejIj1nyse/s1862/2.jpg" alt="Ikon Dunia Game" class="tile-icon-img">
-                   <span class="tile-title">Iklan</span>
-                    <span class="tile-desc">Lihat iklan membantu developer mengembangkan aplikasi</span>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-w-51Mf7gxvJEl2_-TLyFEyNruLIPDaShv-60b5Bkxcz_sqqW1iMgnvpM9p16nSqVkMlRDGrC9Xp1yF_xnJUN-GW61yQhPqDehpLV9LF-NOiE3Jy-epFAuqYneoZ4IUA2uv8K7qWdPFAqxedzWXM3qS-TJU1iMINteq0jghaO6wpI0hdIypaejIj1nyse/s1862/2.jpg" alt="Iklan" class="tile-icon-img">
+                    <span class="tile-title">Iklan</span>
                 </a>
             </div>
         </section>
